@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sentinews Admin Login</title>
+  <link rel="stylesheet" href="/admin/admin.css" />
+</head>
+<body>
+  <main class="admin-login-wrap">
+    <section class="admin-login-card">
+      <div class="admin-logo">Sentinews Admin</div>
+      <p style="color:#94a3b8;margin:6px 0 0;">Authorized personnel only</p>
+
+      <div class="admin-alert">Security Notice: All login attempts are logged with IP and timestamp.</div>
+
+      <form method="post" action="/admin/login/process">
+        <label for="email">Admin Email</label>
+        <input id="email" name="email" type="email" required />
+
+        <label for="password">Password</label>
+        <input id="password" name="password" type="password" required />
+
+        <input type="hidden" id="loginStartMs" name="loginStartMs" />
+
+        <button type="submit">Sign In to Admin Portal</button>
+      </form>
+
+      <a class="help-link" href="mailto:admin@sentinews.io?subject=Admin%20Password%20Reset%20Request">Forgot password? Contact security admin</a>
+    </section>
+  </main>
+
+  <script>
+    const loginStartField = document.getElementById("loginStartMs");
+    if (loginStartField) {
+      loginStartField.value = String(Date.now());
+    }
+  </script>
+</body>
+</html>

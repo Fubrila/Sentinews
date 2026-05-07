@@ -1,0 +1,42 @@
+services:
+  - type: web
+    name: sentinews
+    runtime: docker
+    plan: starter
+    dockerfilePath: ./Dockerfile
+    autoDeploy: true
+    healthCheckPath: /
+    envVars:
+      - key: SPRING_PROFILES_ACTIVE
+        value: prod
+      - key: APP_JWT_SECRET
+        generateValue: true
+      - key: APP_BASE_URL
+        sync: false
+      - key: APP_CAPTCHA_ENABLED
+        value: "false"
+      - key: APP_NEWS_IMPORT_ENABLED
+        value: "true"
+      - key: PGHOST
+        fromDatabase:
+          name: sentinews-db
+          property: host
+      - key: PGPORT
+        fromDatabase:
+          name: sentinews-db
+          property: port
+      - key: PGDATABASE
+        fromDatabase:
+          name: sentinews-db
+          property: database
+      - key: PGUSER
+        fromDatabase:
+          name: sentinews-db
+          property: user
+      - key: PGPASSWORD
+        fromDatabase:
+          name: sentinews-db
+          property: password
+databases:
+  - name: sentinews-db
+    plan: starter

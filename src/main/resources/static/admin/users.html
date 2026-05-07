@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sentinews Admin - Users</title>
+  <link rel="stylesheet" href="/admin/admin.css" />
+</head>
+<body>
+<div class="admin-shell">
+  <aside class="sidebar">
+    <h2>Sentinews Admin</h2>
+    <nav class="side-nav">
+      <a href="/admin/dashboard">Dashboard home</a>
+      <a class="active" href="/admin/users">User Management</a>
+      <a href="#">News Sources</a>
+      <a href="/admin/audit">Audit Logs</a>
+      <a href="#">System Settings</a>
+      <a href="/admin/logout">Logout</a>
+    </nav>
+  </aside>
+
+  <main class="main">
+    <div class="topbar">
+      <h1 style="margin:0;">User Management</h1>
+      <button id="addAdminBtn">Add Admin</button>
+    </div>
+
+    <div class="panel">
+      <div class="toolbar">
+        <input id="searchInput" placeholder="Search by email or name" />
+        <select id="roleFilter">
+          <option value="ALL">All Roles</option>
+          <option value="USER">USER</option>
+          <option value="ADMIN">ADMIN</option>
+          <option value="SUPER_ADMIN">SUPER_ADMIN</option>
+        </select>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+          <tr>
+            <th>ID</th><th>Email</th><th>Name</th><th>Role</th><th>Status</th><th>Joined</th><th>Actions</th>
+          </tr>
+          </thead>
+          <tbody id="usersTableBody"></tbody>
+        </table>
+      </div>
+
+      <div class="pagination">
+        <button id="prevPage">Prev</button>
+        <span id="pageLabel"></span>
+        <button id="nextPage">Next</button>
+      </div>
+    </div>
+  </main>
+</div>
+
+<script src="/admin/users.js"></script>
+</body>
+</html>

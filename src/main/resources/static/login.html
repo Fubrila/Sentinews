@@ -1,0 +1,69 @@
+﻿<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login | Sentinews</title>
+    <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+    <link rel="stylesheet" href="/styles-enhanced.css">
+</head>
+<body class="auth-shell">
+<main class="auth-card surface">
+    <section class="auth-side">
+        <a class="logo" href="/index.html" style="color:#fff;">Sentinews</a>
+        <h2 style="font-size:32px; margin-bottom:8px;">Welcome Back</h2>
+        <p style="max-width:32ch; opacity:.9;">Stay on top of stories that match your interests and emotional tone preferences.</p>
+        <ul>
+            <li>Real-time sentiment scoring on every headline</li>
+            <li>Topic-based personalization and saved stories</li>
+            <li>Morning and evening digest alerts</li>
+        </ul>
+        <blockquote style="margin-top:18px; opacity:.9; border-left:3px solid rgba(255,255,255,.4); padding-left:12px;">
+            "Sentinews gives me context fast. I can read what matters in minutes."
+            <footer style="margin-top:8px; font-size:13px;">— Product Manager, NY</footer>
+        </blockquote>
+    </section>
+
+    <section class="auth-form">
+        <h1>Login to Your Account</h1>
+        <p style="color:var(--c-secondary); margin-top:0;">Continue your personalized news experience.</p>
+
+        <div id="formMessage" class="message hidden"></div>
+
+        <form id="loginForm" novalidate>
+            <label for="email">Email Address</label>
+            <input type="email" id="email" name="email" placeholder="you@example.com" required>
+
+            <label for="password">Password</label>
+            <input type="password" id="password" name="password" placeholder="Enter your password" required>
+
+            <div class="form-topline">
+                <label class="remember-switch">
+                    <input type="checkbox" id="rememberMe">
+                    <span>Remember me</span>
+                </label>
+                <a id="forgotPasswordLink" href="#">Forgot password?</a>
+            </div>
+
+            <div class="captcha-block" aria-live="polite">
+                <div id="loginCaptcha"></div>
+                <p id="captchaHelp" class="captcha-help hidden"></p>
+            </div>
+
+            <div class="actions">
+                <button type="submit" class="btn btn-solid">Login</button>
+                <div class="social-row">
+                    <button type="button" id="googleLoginBtn" class="btn btn-ghost">?? Google</button>
+                    <button type="button" id="facebookLoginBtn" class="btn btn-ghost">?? Facebook</button>
+                </div>
+            </div>
+        </form>
+
+        <p style="margin-top:16px; color:var(--c-secondary);">Don't have an account? <a href="/register.html">Create one</a></p>
+    </section>
+</main>
+
+<script src="/auth.js"></script>
+</body>
+</html>
+

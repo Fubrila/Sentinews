@@ -1,0 +1,9 @@
+.git
+.idea
+logs
+out
+target
+*.log
+hs_err_pid*
+replay_pid*
+.app*.log

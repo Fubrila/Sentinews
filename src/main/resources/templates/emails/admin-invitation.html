@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sentinews Admin Invitation</title>
+</head>
+<body style="margin:0;padding:0;background:#f8fafc;font-family:Arial,sans-serif;color:#111827;">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="padding:24px 0;">
+    <tr>
+        <td align="center">
+            <table role="presentation" width="620" cellpadding="0" cellspacing="0" style="max-width:620px;background:#ffffff;border-radius:14px;overflow:hidden;border:1px solid #e5e7eb;">
+                <tr>
+                    <td style="background:#0f172a;color:#ffffff;padding:24px 28px;">
+                        <h1 style="margin:0;font-size:24px;">Sentinews Admin Access</h1>
+                        <p style="margin:8px 0 0;color:#cbd5e1;">Security Notice: Authorized personnel only</p>
+                    </td>
+                </tr>
+                <tr>
+                    <td style="padding:28px;">
+                        <h2 style="margin-top:0;">Hello {{firstName}},</h2>
+                        <p>You have been invited to the Sentinews admin portal.</p>
+                        <p><strong>Admin Login URL:</strong><br><a href="{{adminLoginUrl}}">{{adminLoginUrl}}</a></p>
+                        <p><strong>Temporary Password:</strong> <code>{{tempPassword}}</code></p>
+                        <p>For security, change your password immediately using this link:</p>
+                        <p><a href="{{resetUrl}}">{{resetUrl}}</a></p>
+                        <p style="margin-top:20px;color:#b91c1c;"><strong>Warning:</strong> Do not share admin credentials. All admin actions are logged with IP and timestamp.</p>
+                    </td>
+                </tr>
+            </table>
+        </td>
+    </tr>
+</table>
+</body>
+</html>

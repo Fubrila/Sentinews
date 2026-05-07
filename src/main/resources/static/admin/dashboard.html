@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sentinews Admin Dashboard</title>
+  <link rel="stylesheet" href="/admin/admin.css" />
+</head>
+<body>
+<div class="admin-shell">
+  <aside class="sidebar">
+    <h2>Sentinews Admin</h2>
+    <nav class="side-nav">
+      <a class="active" href="/admin/dashboard">Dashboard home</a>
+      <a href="/admin/users">User Management</a>
+      <a href="/admin/audit">Audit Logs</a>
+      <a href="#">News Sources</a>
+      <a href="#">System Settings</a>
+      <a href="/admin/logout">Logout</a>
+    </nav>
+  </aside>
+
+  <main class="main">
+    <div class="topbar">
+      <h1 style="margin:0;">Admin Dashboard</h1>
+      <a href="/admin/audit"><button style="width:auto; margin-top:0;">View Audit Logs</button></a>
+    </div>
+
+    <div class="cards">
+      <div class="card">
+        <div class="label">Total Users</div>
+        <div class="value" id="totalUsers">-</div>
+      </div>
+      <div class="card">
+        <div class="label">Total Articles</div>
+        <div class="value" id="totalArticles">-</div>
+      </div>
+      <div class="card">
+        <div class="label">Active Sources</div>
+        <div class="value" id="activeSources">-</div>
+      </div>
+      <div class="card">
+        <div class="label">Pending Issues</div>
+        <div class="value" id="pendingIssues">-</div>
+      </div>
+      <div class="card">
+        <div class="label">Login Attempts <span class="muted" id="loginAttemptsWindow"></span></div>
+        <div class="value" id="loginAttempts">-</div>
+      </div>
+      <div class="card">
+        <div class="label">Avg Login Time <span class="muted" id="avgLoginWindow"></span></div>
+        <div class="value" id="avgLoginTime">-</div>
+      </div>
+    </div>
+
+    <div class="panel">
+      <div class="panel-head">
+        <div>
+          <h3 style="margin:0;">Import News From the Internet</h3>
+          <p class="panel-copy">Paste a public article link, choose the category users should see it under, and save it directly into the dashboard feed.</p>
+        </div>
+      </div>
+      <form id="articleImportForm" class="import-form">
+        <div class="import-grid">
+          <div>
+            <label for="articleUrl">Article URL</label>
+            <input id="articleUrl" name="url" type="url" placeholder="https://example.com/news-story" required />
+          </div>
+          <div>
+            <label for="articleCategory">Category</label>
+            <select id="articleCategory" name="category" required>
+              <option value="technology">Technology</option>
+              <option value="business">Business</option>
+              <option value="sports">Sports</option>
+              <option value="health">Health</option>
+              <option value="science">Science</option>
+              <option value="politics">Politics</option>
+              <option value="entertainment">Entertainment</option>
+              <option value="world">World</option>
+              <option value="education">Education</option>
+              <option value="culture">Culture</option>
+            </select>
+          </div>
+          <div>
+            <label for="articleSentiment">Sentiment</label>
+            <select id="articleSentiment" name="sentiment">
+              <option value="AUTO">Auto detect</option>
+              <option value="POSITIVE">Positive</option>
+              <option value="NEGATIVE">Negative</option>
+              <option value="NEUTRAL">Neutral</option>
+            </select>
+          </div>
+        </div>
+        <div class="import-actions">
+          <button id="importArticleBtn" type="submit">Import article</button>
+          <div id="importMessage" class="inline-message hidden"></div>
+        </div>
+      </form>
+    </div>
+
+    <div class="panel">
+      <div class="panel-head">
+        <div>
+          <h3 style="margin:0;">Recently Imported Articles</h3>
+          <p class="panel-copy">These are the latest articles available to users based on their chosen categories.</p>
+        </div>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+          <tr>
+            <th>Published</th>
+            <th>Title</th>
+            <th>Category</th>
+            <th>Sentiment</th>
+            <th>Source</th>
+          </tr>
+          </thead>
+          <tbody id="importedArticlesBody"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="panel">
+      <div class="panel-head">
+        <div>
+          <h3 style="margin:0;">Bulk Source Sync</h3>
+          <p class="panel-copy">Configured RSS/news feeds are imported automatically on a schedule. You can also trigger a sync now.</p>
+        </div>
+        <button id="syncSourcesBtn" type="button" style="width:auto; margin-top:0;">Sync all sources now</button>
+      </div>
+      <div id="syncMessage" class="inline-message hidden"></div>
+      <div class="table-wrap" style="margin-top:12px;">
+        <table>
+          <thead>
+          <tr>
+            <th>Source</th>
+            <th>Category</th>
+            <th>Status</th>
+            <th>Last Sync</th>
+            <th>Result</th>
+          </tr>
+          </thead>
+          <tbody id="newsSourcesBody"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="panel">
+      <div class="panel-head">
+        <div>
+          <h3 style="margin:0;">User Reading Analytics</h3>
+          <p class="panel-copy">Track how long each user spends reading each article inside the user dashboard.</p>
+        </div>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+          <tr>
+            <th>User</th>
+            <th>Article</th>
+            <th>Category</th>
+            <th>Total Time</th>
+            <th>Sessions</th>
+            <th>Last Read</th>
+          </tr>
+          </thead>
+          <tbody id="readingAnalyticsBody"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="panel">
+      <h3 style="margin-top:0;">Recent Admin Activity</h3>
+      <div class="table-wrap">
+        <table>
+          <thead>
+          <tr>
+            <th>Timestamp</th>
+            <th>Admin</th>
+            <th>Action</th>
+            <th>Details</th>
+            <th>IP</th>
+          </tr>
+          </thead>
+          <tbody id="recentActivityBody"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="panel">
+      <h3 style="margin-top:0;">Recent Login Attempts</h3>
+      <div class="table-wrap">
+        <table>
+          <thead>
+          <tr>
+            <th>Timestamp</th>
+            <th>Email</th>
+            <th>Role</th>
+            <th>Source</th>
+            <th>Status</th>
+            <th>Duration</th>
+            <th>IP</th>
+          </tr>
+          </thead>
+          <tbody id="loginAttemptsBody"></tbody>
+        </table>
+      </div>
+    </div>
+  </main>
+</div>
+
+<script src="/admin/dashboard.js"></script>
+</body>
+</html>

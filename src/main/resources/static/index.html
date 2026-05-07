@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sentinews - News with Sentiment</title>
+  <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg" />
+  <link rel="stylesheet" href="/landing.css" />
+</head>
+<body>
+  <div class="container">
+    <nav class="navbar">
+      <div class="logo">Sentinews</div>
+      <div class="nav-links">
+        <a href="#home" class="btn btn-primary nav-btn">Home</a>
+        <a href="#features" class="btn btn-primary nav-btn">Features</a>
+        <a href="#about" class="btn btn-primary nav-btn">About</a>
+      </div>
+      <div class="nav-actions">
+        <a href="/login.html" class="btn btn-primary nav-btn">Login</a>
+        <a href="/register.html" class="btn btn-primary nav-btn">Sign Up</a>
+      </div>
+    </nav>
+
+    <section class="hero" id="home">
+      <div class="hero-content">
+        <h1>News that understands your mood</h1>
+        <p>
+          Sentinews aggregates news and shows you the emotional tone of every article
+          - positive, negative, or neutral - so you can choose what to read.
+        </p>
+        <div class="hero-actions">
+          <a href="/register.html" class="btn btn-primary">Get Started</a>
+          <a href="#features" class="btn-link">Learn More</a>
+        </div>
+      </div>
+      <div class="hero-visual">
+        <div class="visual-card">
+          <div class="visual-header">
+            <span class="dot positive"></span>
+            <span class="dot neutral"></span>
+            <span class="dot negative"></span>
+          </div>
+          <div class="visual-body">
+            <div class="visual-line strong"></div>
+            <div class="visual-line"></div>
+            <div class="visual-line"></div>
+            <div class="visual-row">
+              <span class="badge positive">Positive</span>
+              <span class="badge neutral">Neutral</span>
+              <span class="badge negative">Negative</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="how-it-works" id="about">
+      <h2>How it works</h2>
+      <div class="card-grid">
+        <article class="info-card article-card">
+          <div class="article-thumb">
+            <img src="https://images.unsplash.com/photo-1738190228336-aa4cf73874b7?auto=format&amp;fit=crop&amp;fm=jpg&amp;ixid=M3wxMjA3fDB8MHxzZWFyY2h8NHx8bmV3c3BhcGVyJTIwaGVhZGxpbmV8ZW58MHx8MHx8fDA%3D&amp;ixlib=rb-4.1.0&amp;q=60&amp;w=3000" alt="Newspaper headline close-up" />
+          </div>
+          <div class="article-body">
+            <span class="badge positive">Positive</span>
+            <h3>Company profits soar 50%</h3>
+            <p>Markets respond as earnings exceed expectations and outlook improves.</p>
+          </div>
+        </article>
+        <article class="info-card article-card">
+          <div class="article-thumb">
+            <img src="https://images.unsplash.com/photo-1709976917609-39b553e5707d?auto=format&amp;fit=crop&amp;fm=jpg&amp;ixid=M3wxMjA3fDB8MHxzZWFyY2h8MTB8fG5ld3Nyb29tfGVufDB8fDB8fHww&amp;ixlib=rb-4.1.0&amp;q=60&amp;w=3000" alt="Newsroom with desks and monitors" />
+          </div>
+          <div class="article-body">
+            <span class="badge negative">Negative</span>
+            <h3>Storm damages coastal homes</h3>
+            <p>Authorities assess impact and coordinate relief efforts for residents.</p>
+          </div>
+        </article>
+        <article class="info-card article-card">
+          <div class="article-thumb">
+            <img src="https://cdn.pixabay.com/photo/2015/07/19/22/04/reporter-852096_1280.jpg" alt="TV reporter with camera crew" />
+          </div>
+          <div class="article-body">
+            <span class="badge neutral">Neutral</span>
+            <h3>Meeting scheduled for Tuesday</h3>
+            <p>Leaders will discuss policy updates and timeline adjustments.</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="sentiment-showcase">
+      <h2>Sentiment at a glance</h2>
+      <div class="sentiment-list">
+        <div class="sentiment-item">
+          <span class="dot positive"></span>
+          <strong>Positive</strong>
+          <span class="text">Company profits soar 50%</span>
+        </div>
+        <div class="sentiment-item">
+          <span class="dot negative"></span>
+          <strong>Negative</strong>
+          <span class="text">Storm damages coastal homes</span>
+        </div>
+        <div class="sentiment-item">
+          <span class="dot neutral"></span>
+          <strong>Neutral</strong>
+          <span class="text">Meeting scheduled for Tuesday</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="features" id="features">
+      <div class="feature-media">
+        <div class="feature-shot">
+          <div class="shot-header"></div>
+          <div class="shot-body">
+            <div class="shot-row">
+              <span class="badge positive">Positive</span>
+              <span class="shot-line"></span>
+            </div>
+            <div class="shot-row">
+              <span class="badge neutral">Neutral</span>
+              <span class="shot-line"></span>
+            </div>
+            <div class="shot-row">
+              <span class="badge negative">Negative</span>
+              <span class="shot-line"></span>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="feature-list">
+        <h2>Everything you need in one dashboard</h2>
+        <ul>
+          <li>✓ Real-time news aggregation</li>
+          <li>✓ AI-powered sentiment analysis</li>
+          <li>✓ Personalized recommendations</li>
+          <li>✓ Save articles for later</li>
+          <li>✓ Sentiment analytics dashboard</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="cta">
+      <div class="cta-box">
+        <h2>Start reading smarter today</h2>
+        <p>Join thousands of readers who understand the news better.</p>
+        <a href="/register.html" class="btn btn-primary">Sign Up Free</a>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <div class="footer-top">
+        <div class="logo">Sentinews</div>
+        <span>© 2026 Sentinews. All rights reserved.</span>
+      </div>
+      <div class="footer-links">
+        <a href="#">Privacy</a>
+        <a href="#">Terms</a>
+        <a href="#">Contact</a>
+      </div>
+    </footer>
+  </div>
+</body>
+</html>

@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sentinews | Dashboard</title>
+  <link rel="stylesheet" href="/styles-enhanced.css" />
+  <link rel="stylesheet" href="/dashboard.css" />
+</head>
+<body>
+  <header class="news-header dashboard-header">
+    <div class="container row">
+      <a class="logo" href="/index.html">Sentinews</a>
+      <div class="header-search">
+        <span class="icon">Search</span>
+        <input id="searchInput" type="search" placeholder="Search your personalized feed" />
+      </div>
+      <nav class="menu" id="mainMenu">
+        <a class="active" href="/dashboard.html">My Feed</a>
+        <a href="#" id="savedShortcut">Saved</a>
+        <a href="#" id="preferencesShortcut">Preferences</a>
+      </nav>
+      <div class="header-actions">
+        <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme">Theme</button>
+        <div class="user-menu" id="userMenu">
+          <button class="user-chip" id="userChip">Account</button>
+          <div class="dropdown">
+            <a href="/index.html">Home</a>
+            <a href="#" id="logoutBtn">Log out</a>
+          </div>
+        </div>
+        <button class="menu-toggle" id="menuToggle">Menu</button>
+      </div>
+    </div>
+  </header>
+
+  <div class="demo-banner hidden" id="demoBanner">
+    <div class="container">
+      Demo mode active. Log in to use live data and saving.
+    </div>
+  </div>
+
+  <main class="container dashboard-shell">
+    <section class="hero-grid">
+      <article class="hero-card surface" id="heroCard">
+        <div class="hero-media" id="heroMedia"></div>
+        <div class="hero-body">
+          <div class="hero-meta">
+            <span class="badge neutral" id="heroSentiment">Neutral</span>
+            <span id="heroTopic" class="meta-tag">General</span>
+          </div>
+          <h1 id="heroTitle">Top story loading...</h1>
+          <p id="heroSummary">Your personalized top story will appear here.</p>
+          <div class="hero-actions">
+            <button class="btn btn-solid" id="heroRead">Read story</button>
+            <button class="btn btn-ghost" id="heroSave">Save</button>
+          </div>
+          <div class="meta" id="heroMeta"></div>
+        </div>
+      </article>
+
+      <aside class="hero-side">
+        <div class="surface sentiment-summary">
+          <div class="summary-head">
+            <h3>Sentiment Snapshot</h3>
+            <span class="summary-sub">Today in your feed</span>
+          </div>
+          <div class="sentiment-cards">
+            <div class="sentiment-card positive">
+              <span>Positive</span>
+              <strong id="positiveCount">0</strong>
+            </div>
+            <div class="sentiment-card negative">
+              <span>Negative</span>
+              <strong id="negativeCount">0</strong>
+            </div>
+            <div class="sentiment-card neutral">
+              <span>Neutral</span>
+              <strong id="neutralCount">0</strong>
+            </div>
+          </div>
+          <div class="summary-total">
+            <span>Total stories</span>
+            <strong id="totalCount">0</strong>
+          </div>
+        </div>
+
+        <div class="surface quick-panel">
+          <h3>Quick Actions</h3>
+          <div class="preference-summary">
+            <span class="meta">Your selected category</span>
+            <strong id="currentCategory">Technology</strong>
+            <p id="currentCategoryHint" class="meta">Your feed opens on this category by default.</p>
+          </div>
+          <div class="preference-editor">
+            <label for="preferenceCategory">Change category</label>
+            <div class="preference-actions">
+              <select id="preferenceCategory"></select>
+              <button class="btn btn-outline" id="savePreferenceBtn">Save category</button>
+            </div>
+          </div>
+          <button class="btn btn-outline" id="refreshFeed">Refresh feed</button>
+          <button class="btn btn-ghost" id="openSaved">View saved</button>
+        </div>
+      </aside>
+    </section>
+
+    <section class="section topic-section">
+      <div class="section-head">
+        <h2>Topics for you</h2>
+        <span class="meta" id="feedMeta">Loading your feed</span>
+      </div>
+      <div class="topics-wrap" id="topicChips"></div>
+    </section>
+
+    <section class="feed-layout">
+      <div class="feed-main">
+        <div class="section-head">
+          <h2>Latest stories</h2>
+          <span class="meta" id="feedStatus">Personalized for you</span>
+        </div>
+        <div class="news-grid dashboard-grid" id="newsGrid"></div>
+        <div class="load-more">
+          <button class="btn btn-outline" id="loadMoreBtn">Load more</button>
+        </div>
+      </div>
+
+      <aside class="feed-sidebar">
+        <div class="surface saved-panel" id="savedPanel">
+          <div class="section-head tight">
+            <h3>Saved articles</h3>
+            <span class="meta" id="savedCount">0</span>
+          </div>
+          <div class="saved-list" id="savedList"></div>
+        </div>
+
+        <div class="surface trend-panel">
+          <div class="section-head tight">
+            <h3>Trending topics</h3>
+            <span class="meta">This week</span>
+          </div>
+          <div class="trending-list" id="trendingList"></div>
+        </div>
+      </aside>
+    </section>
+  </main>
+
+  <div class="modal" id="readerModal" aria-hidden="true">
+    <div class="modal-card reader-modal-card">
+      <div class="reader-modal-head">
+        <div>
+          <span class="badge neutral" id="readerSentiment">Neutral</span>
+          <span class="meta" id="readerTopic">General</span>
+        </div>
+        <button class="btn btn-ghost" id="closeReaderBtn" type="button">Close</button>
+      </div>
+      <div class="reader-modal-cover" id="readerCover"></div>
+      <div class="reader-modal-body">
+        <h2 id="readerTitle">Loading article...</h2>
+        <div class="meta" id="readerMeta"></div>
+        <div class="reader-content" id="readerContent"></div>
+        <div class="reader-modal-actions">
+          <a class="btn btn-solid" id="readerSourceBtn" href="#" target="_blank" rel="noreferrer noopener">Open original source</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast-wrap" id="toastWrap"></div>
+
+  <script src="/dashboard.js"></script>
+</body>
+</html>
